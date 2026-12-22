@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M42.50,29.00 L65.50,29.00 C69.08,29.00 72.00,31.93 72.00,35.50 L72.00,36.50 C72.00,40.08 69.08,43.00 65.50,43.00 L42.50,43.00 C38.92,43.00 36.00,40.08 36.00,36.50 L36.00,35.50 C36.00,31.93 38.92,29.00 42.50,29.00 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="36"
+                android:startY="29"
+                android:endX="72"
+                android:endY="43"
+                android:startColor="#FFFFB190"
+                android:endColor="#FFF57F5B" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#2ED96B43"
+        android:pathData="M41.00,36.00 L67.00,36.00 C73.05,36.00 78.00,40.95 78.00,47.00 L78.00,68.00 C78.00,74.05 73.05,79.00 67.00,79.00 L41.00,79.00 C34.95,79.00 30.00,74.05 30.00,68.00 L30.00,47.00 C30.00,40.95 34.95,36.00 41.00,36.00 Z" />
+    <path android:pathData="M41.00,34.50 L67.00,34.50 C73.05,34.50 78.00,39.45 78.00,45.50 L78.00,67.00 C78.00,73.05 73.05,78.00 67.00,78.00 L41.00,78.00 C34.95,78.00 30.00,73.05 30.00,67.00 L30.00,45.50 C30.00,39.45 34.95,34.50 41.00,34.50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="30"
+                android:startY="34"
+                android:endX="78"
+                android:endY="78"
+                android:startColor="#FF3E7BF6"
+                android:centerColor="#FF7EA6FB"
+                android:endColor="#FFFFC79E" />
+        </aapt:attr>
+    </path>
+    <group>
+        <clip-path android:pathData="M41.00,34.50 L67.00,34.50 C73.05,34.50 78.00,39.45 78.00,45.50 L78.00,67.00 C78.00,73.05 73.05,78.00 67.00,78.00 L41.00,78.00 C34.95,78.00 30.00,73.05 30.00,67.00 L30.00,45.50 C30.00,39.45 34.95,34.50 41.00,34.50 Z" />
+        <path
+            android:fillColor="#47FFF3B0"
+            android:pathData="M65.50,37.80 C70.03,37.80 73.70,41.47 73.70,46.00 C73.70,50.53 70.03,54.20 65.50,54.20 C60.97,54.20 57.30,50.53 57.30,46.00 C57.30,41.47 60.97,37.80 65.50,37.80 Z" />
+        <path android:pathData="M65.50,41.00 C68.26,41.00 70.50,43.24 70.50,46.00 C70.50,48.76 68.26,51.00 65.50,51.00 C62.74,51.00 60.50,48.76 60.50,46.00 C60.50,43.24 62.74,41.00 65.50,41.00 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="60.5"
+                    android:startY="41"
+                    android:endX="70.5"
+                    android:endY="51"
+                    android:startColor="#FFFFF6C4"
+                    android:endColor="#FFFFC43D" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M45.00,79.00 L58.80,58.60 C61.20,55.05 65.40,55.05 67.80,58.60 L80.00,79.00 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="58"
+                    android:startY="55"
+                    android:endX="76"
+                    android:endY="79"
+                    android:startColor="#FF606EE0"
+                    android:endColor="#FF3A43A3" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M28.00,79.00 L42.40,54.20 C44.90,49.90 49.50,49.90 52.00,54.20 L68.50,79.00 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="34"
+                    android:startY="50"
+                    android:endX="62"
+                    android:endY="79"
+                    android:startColor="#FF22B598"
+                    android:endColor="#FF0E6F68" />
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="#29FFFFFF"
+            android:pathData="M30.00,79.00 L42.80,55.20 C44.70,51.70 47.00,51.20 48.00,52.00 L41.50,79.00 Z" />
+    </group>
+</vector>

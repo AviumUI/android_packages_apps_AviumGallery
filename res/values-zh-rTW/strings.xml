@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">相簿</string>
+
+    <!-- Navigation -->
+    <string name="nav_photos">相片</string>
+    <string name="nav_albums">相簿</string>
+    <string name="nav_favorites">最愛</string>
+
+    <!-- Top bar & Search -->
+    <string name="search_hint">搜尋相片、相簿、日期或類型…</string>
+    <string name="search_action">搜尋</string>
+    <string name="trash_title">最近刪除</string>
+    <string name="toggle_grid_columns">切換格線佈局</string>
+    <string name="back">返回</string>
+    <string name="close">關閉</string>
+    <string name="done">完成</string>
+    <string name="cancel">取消</string>
+    <string name="reset">重設</string>
+    <string name="save_copy">儲存副本</string>
+    <string name="saving">正在儲存…</string>
+
+    <!-- Smart Albums & Sections -->
+    <string name="album_videos">影片</string>
+    <string name="album_favorites">最愛</string>
+    <string name="album_screenshots">螢幕截圖</string>
+    <string name="album_trash">最近刪除</string>
+    <string name="album_other">其他</string>
+    <string name="media_fallback_name">媒體檔案</string>
+    <string name="album_all_folders">裝置資料夾</string>
+    <string name="album_smart_section">智慧分類</string>
+    <string name="items_count_one">%1$d 個項目</string>
+    <string name="items_count_other">%1$d 個項目</string>
+
+    <!-- Timeline Date Headers -->
+    <string name="date_today">今天</string>
+    <string name="date_yesterday">昨天</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">存取您的相片與影片</string>
+    <string name="permission_description">Avium 相簿需要媒體讀取權限，才能瀏覽、編輯與整理裝置上的相片與影片。</string>
+    <string name="permission_grant">授予權限</string>
+    <string name="permission_open_settings">開啟設定</string>
+    <string name="permission_partial_banner">目前已啟用部分相片存取權限</string>
+    <string name="permission_manage">管理</string>
+
+    <!-- Empty states -->
+    <string name="empty_photos_title">尚無相片</string>
+    <string name="empty_photos_subtitle">您拍攝或下載的相片與影片將顯示於此。</string>
+    <string name="empty_favorites_title">尚無最愛項目</string>
+    <string name="empty_favorites_subtitle">輕觸任一相片或影片的心形圖示即可加入最愛。</string>
+    <string name="empty_albums_title">找不到相簿</string>
+    <string name="empty_albums_subtitle">包含相片或影片的資料夾將自動顯示於此。</string>
+    <string name="empty_trash_title">最近刪除是空的</string>
+    <string name="empty_trash_subtitle">已刪除的項目會在永久移除前保留 30 天。</string>
+    <string name="empty_search_title">找不到符合項目</string>
+    <string name="empty_search_subtitle">請嘗試以檔案名稱、相簿、日期或類型（影片、截圖、GIF）搜尋。</string>
+
+    <!-- Selection & Picker -->
+    <string name="selected_count">已選取 %1$d 個項目</string>
+    <string name="select_all">全選</string>
+    <string name="picker_single_hint">請選取一個項目</string>
+    <string name="picker_multi_hint">已選取 %1$d 個項目</string>
+    <string name="picker_confirm">確定 (%1$d)</string>
+
+    <!-- Viewer Actions -->
+    <string name="action_share">分享</string>
+    <string name="action_edit">編輯</string>
+    <string name="action_favorite">加入最愛</string>
+    <string name="action_unfavorite">移除最愛</string>
+    <string name="action_trash">刪除</string>
+    <string name="action_restore">還原</string>
+    <string name="action_delete_forever">永久刪除</string>
+    <string name="action_info">詳細資訊</string>
+    <string name="action_set_wallpaper">設為桌布</string>
+    <string name="action_play">播放</string>
+    <string name="action_pause">暫停</string>
+    <string name="action_mute">靜音</string>
+    <string name="action_unmute">取消靜音</string>
+
+    <!-- Feedback Messages -->
+    <string name="msg_moved_to_trash">已移至最近刪除</string>
+    <string name="msg_restored">已從最近刪除還原</string>
+    <string name="msg_deleted_forever">已永久刪除</string>
+    <string name="msg_saved_copy">已儲存編輯副本</string>
+    <string name="msg_save_failed">儲存副本失敗</string>
+    <string name="msg_wallpaper_set">已更新桌布</string>
+    <string name="msg_wallpaper_failed">無法開啟桌布設定</string>
+    <string name="msg_share_chooser">分享媒體</string>
+    <string name="msg_load_error">無法載入媒體</string>
+
+    <!-- EXIF Info Sheet -->
+    <string name="info_sheet_title">詳細資訊</string>
+    <string name="info_camera">相機裝置</string>
+    <string name="info_file_name">檔案名稱</string>
+    <string name="info_path">裝置路徑</string>
+    <string name="info_date">拍攝時間</string>
+    <string name="info_dimensions">解析度</string>
+    <string name="info_size">檔案大小</string>
+    <string name="info_mime">格式</string>
+    <string name="info_duration">片長</string>
+    <string name="info_gps">GPS 座標</string>
+    <string name="info_unknown">未知</string>
+
+    <!-- Photo Editor -->
+    <string name="editor_title">編輯相片</string>
+    <string name="editor_tab_transform">裁切旋轉</string>
+    <string name="editor_tab_adjust">色彩調整</string>
+    <string name="editor_tab_filters">濾鏡</string>
+    <string name="editor_rotate_left">向左旋轉</string>
+    <string name="editor_rotate_right">向右旋轉</string>
+    <string name="editor_flip_h">水平翻轉</string>
+    <string name="editor_flip_v">垂直翻轉</string>
+    <string name="editor_crop_free">自由</string>
+    <string name="editor_crop_1_1">1:1</string>
+    <string name="editor_crop_4_3">4:3</string>
+    <string name="editor_crop_3_4">3:4</string>
+    <string name="editor_crop_16_9">16:9</string>
+    <string name="editor_brightness">亮度</string>
+    <string name="editor_contrast">對比度</string>
+    <string name="editor_saturation">飽和度</string>
+    <string name="editor_warmth">色溫</string>
+    <string name="filter_original">原圖</string>
+    <string name="filter_vivid">鮮豔</string>
+    <string name="filter_warm">暖陽</string>
+    <string name="filter_cool">冷調</string>
+    <string name="filter_mono">黑白</string>
+    <string name="filter_noir">暗調</string>
+    <string name="filter_vintage">復古</string>
+    <string name="editor_discard_title">捨棄變更？</string>
+    <string name="editor_discard_message">尚未儲存的編輯內容將會遺失。</string>
+    <string name="editor_discard_confirm">捨棄</string>
+    <string name="editor_keep_editing">繼續編輯</string>
+
+    <!-- Added UX Polish Strings -->
+    <string name="trash_days_remaining">剩餘 %1$d 天</string>
+    <string name="action_empty_trash">清空</string>
+    <string name="empty_trash_confirm_title">清空最近刪除？</string>
+    <string name="empty_trash_confirm_message">將永久刪除最近刪除中的全部 %1$d 個項目，此操作無法復原。</string>
+    <string name="editor_crop_original">原圖比例</string>
+    <string name="editor_crop_9_16">9:16</string>
+    <string name="editor_undo">復原</string>
+    <string name="editor_redo">重做</string>
+    <string name="editor_compare">對比原圖</string>
+    <string name="editor_original_badge">原圖</string>
+    <string name="editor_save">儲存</string>
+    <string name="editor_save_title">儲存編輯結果</string>
+    <string name="editor_save_copy">另存為副本</string>
+    <string name="editor_save_overwrite">覆蓋原圖</string>
+    <string name="msg_overwritten">已覆蓋原圖</string>
+    <string name="action_open_with">使用其他應用程式開啟</string>
+    <string name="action_rotate_screen">切換橫豎屏</string>
+    <string name="action_playback_speed">播放倍速</string>
+    <string name="action_open_in_maps">在地圖中開啟</string>
+
+    <!-- Round 2 Flagship UX Strings -->
+    <string name="grid_columns_badge">%1$d 欄</string>
+    <string name="action_undo">復原</string>
+    <string name="action_more">更多選項</string>
+    <string name="action_hide_album">隱藏此相簿</string>
+    <string name="action_unhide">取消隱藏</string>
+    <string name="hidden_albums_title">已隱藏的相簿</string>
+    <string name="hidden_albums_empty">尚無已隱藏的相簿</string>
+    <string name="hidden_albums_hide_from_photos">同時從相片時間軸隱藏</string>
+    <string name="msg_album_hidden">已隱藏「%1$s」</string>
+    <string name="msg_album_unhidden">已取消隱藏「%1$s」</string>
+    <string name="action_rename">重新命名</string>
+    <string name="rename_dialog_title">重新命名檔案</string>
+    <string name="rename_dialog_hint">輸入新檔案名稱</string>
+    <string name="msg_renamed">已重新命名</string>
+    <string name="msg_rename_failed">重新命名失敗</string>
+    <string name="action_move_to_album">移動至相簿</string>
+    <string name="action_copy_to_album">複製至相簿</string>
+    <string name="album_picker_new_album">新增相簿</string>
+    <string name="album_picker_new_hint">輸入相簿名稱</string>
+    <string name="msg_moved_to_album">已移動至「%1$s」</string>
+    <string name="msg_copied_to_album">已複製至「%1$s」</string>
+    <string name="msg_album_op_failed">操作失敗</string>
+    <string name="video_seek_backward">« %1$d 秒</string>
+    <string name="video_seek_forward">%1$d 秒 »</string>
+    <string name="info_video_specs">影片參數</string>
+    <string name="info_frame_rate">幀率</string>
+    <string name="info_bitrate">位元率</string>
+    <string name="info_codec">編碼格式</string>
+    <string name="editor_straighten">拉直</string>
+    <string name="editor_tab_brush">馬賽克 / 塗鴉</string>
+    <string name="editor_brush_mosaic">馬賽克</string>
+    <string name="editor_brush_doodle">塗鴉筆</string>
+    <string name="editor_brush_clear">清除</string>
+    <string name="editor_brush_size">粗細</string>
+    <string name="msg_permission_permanently_denied">媒體權限已被永久拒絕，請在應用程式設定中手動開啟</string>
+    <string name="avium_ptr_pull">下拉重新整理</string>
+    <string name="avium_ptr_release">放開重新整理</string>
+    <string name="avium_ptr_refreshing">正在更新…</string>
+    <string name="avium_ptr_done">已更新</string>
+</resources>
