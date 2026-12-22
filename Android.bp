@@ -1,0 +1,69 @@
+android_app {
+    name: "AviumGallery",
+    product_specific: true,
+    overrides: [
+        "Gallery2",
+        "Glimpse",
+    ],
+
+    min_sdk_version: "31",
+    sdk_version: "current",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    static_libs: [
+        "androidx.activity_activity",
+        "androidx.activity_activity-compose",
+        "androidx.activity_activity-ktx",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-geometry",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-text",
+        "androidx.compose.ui_ui-unit",
+        "androidx.core_core-ktx",
+        "androidx.exifinterface_exifinterface",
+        "androidx.lifecycle_lifecycle-common",
+        "androidx.lifecycle_lifecycle-runtime",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel",
+        "kotlin-stdlib",
+        "kotlinx_coroutines_android",
+    ],
+
+    optimize: {
+        enabled: true,
+        proguard_flags_files: ["proguard-rules.pro"],
+    },
+
+    required: [
+        "preinstalled-packages-org.avium.gallery.xml",
+        "initial-package-stopped-states-org.avium.gallery.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "preinstalled-packages-org.avium.gallery.xml",
+    product_specific: true,
+    sub_dir: "sysconfig",
+    src: "preinstalled-packages-org.avium.gallery.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "initial-package-stopped-states-org.avium.gallery.xml",
+    product_specific: true,
+    sub_dir: "sysconfig",
+    src: "initial-package-stopped-states-org.avium.gallery.xml",
+    filename_from_src: true,
+}

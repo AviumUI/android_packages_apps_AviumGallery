@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Expressive rounded photo frame -->
+    <path
+        android:fillColor="#F4F8FB"
+        android:pathData="M34,26h40c6.63,0 12,5.37 12,12v32c0,6.63 -5.37,12 -12,12h-40c-6.63,0 -12,-5.37 -12,-12v-32c0,-6.63 5.37,-12 12,-12z" />
+    <!-- Sky backdrop -->
+    <path
+        android:fillColor="#BFE6FA"
+        android:pathData="M35,31h38c3.87,0 7,3.13 7,7v28c0,3.87 -3.13,7 -7,7h-38c-3.87,0 -7,-3.13 -7,-7v-28c0,-3.87 3.13,-7 7,-7z" />
+    <!-- Expressive warm sun orb -->
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M68,41m-6.5,0a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0" />
+    <!-- Rear mountain peak -->
+    <path
+        android:fillColor="#4E9EC7"
+        android:pathData="M48,73l14.5,-20.5c1.6,-2.2 4.8,-2.2 6.4,0l11.1,15.7v-2.2c0,3.87 -3.13,7 -7,7z" />
+    <!-- Foreground mountain peak -->
+    <path
+        android:fillColor="#1E5F82"
+        android:pathData="M28,66c0,3.87 3.13,7 7,7h31l-18.8,-24.6c-1.7,-2.2 -5.0,-2.2 -6.7,0l-12.5,16.4z" />
+</vector>
