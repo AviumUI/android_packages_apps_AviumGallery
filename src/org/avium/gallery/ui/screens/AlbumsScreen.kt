@@ -219,9 +219,9 @@ fun AlbumsScreen(
         ) {
             Text(
                 text = stringResource(R.string.album_smart_section),
-                style = MaterialTheme.typography.titleMediumEmphasized,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+                style = MaterialTheme.typography.labelLargeEmphasized,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 8.dp, top = 8.dp),
             )
         }
 
@@ -242,7 +242,7 @@ fun AlbumsScreen(
                             count = smartCollections.size,
                         ),
                         colors = ListItemDefaults.segmentedColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            containerColor = MaterialTheme.colorScheme.surfaceBright,
                         ),
                         contentPadding = PaddingValues(
                             horizontal = if (metrics.isNarrowPhone) 12.dp else 16.dp,
@@ -307,9 +307,9 @@ fun AlbumsScreen(
         ) {
             Text(
                 text = stringResource(R.string.album_all_folders),
-                style = MaterialTheme.typography.titleMediumEmphasized,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 4.dp, top = 6.dp),
+                style = MaterialTheme.typography.labelLargeEmphasized,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 8.dp, top = 12.dp),
             )
         }
 
@@ -403,8 +403,8 @@ private fun AlbumCard(
         ) {
             Surface(
                 shape = RoundedCornerShape(safeCorner),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                tonalElevation = 2.dp,
+                color = MaterialTheme.colorScheme.surfaceBright,
+                tonalElevation = 0.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f),

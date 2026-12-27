@@ -94,10 +94,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -993,17 +993,18 @@ fun PhotoEditorScreen(
         AlertDialog(
             onDismissRequest = { showSaveChoiceDialog = false },
             modifier = Modifier.widthIn(max = 560.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.editor_save_title)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     ExpressivePressSurface(
                         onClick = {
                             dialogHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             showSaveChoiceDialog = false
                             executeSave(overwrite = false)
                         },
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomStart = 4.dp, bottomEnd = 4.dp),
                         color = MaterialTheme.colorScheme.primaryContainer,
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.fillMaxWidth(),
@@ -1011,7 +1012,7 @@ fun PhotoEditorScreen(
                         Text(
                             text = stringResource(R.string.editor_save_copy),
                             style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
                         )
                     }
                     ExpressivePressSurface(
@@ -1020,21 +1021,21 @@ fun PhotoEditorScreen(
                             showSaveChoiceDialog = false
                             executeSave(overwrite = true)
                         },
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 20.dp, bottomEnd = 20.dp),
+                        color = MaterialTheme.colorScheme.surfaceBright,
                         contentColor = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
                             text = stringResource(R.string.editor_save_overwrite),
                             style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
                         )
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showSaveChoiceDialog = false }) {
+                OutlinedButton(onClick = { showSaveChoiceDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -1046,25 +1047,27 @@ fun PhotoEditorScreen(
         AlertDialog(
             onDismissRequest = { showDiscardDialog = false },
             modifier = Modifier.widthIn(max = 560.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.editor_discard_title)) },
             text = { Text(stringResource(R.string.editor_discard_message)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         dialogHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         showDiscardDialog = false
                         onCancel()
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.editor_discard_confirm),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(stringResource(R.string.editor_discard_confirm))
                 }
             },
             dismissButton = {
-                TextButton(
+                OutlinedButton(
                     onClick = {
                         dialogHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         showDiscardDialog = false
