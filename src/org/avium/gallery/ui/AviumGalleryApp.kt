@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -55,6 +56,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material.icons.rounded.CreateNewFolder
@@ -90,6 +92,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
@@ -99,8 +102,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -371,7 +374,7 @@ fun AviumGalleryApp(
                 }
 
                 Scaffold(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     snackbarHost = {
                         if (!isViewerVisible && !isEditorVisible) {
                             SnackbarHost(
@@ -407,12 +410,15 @@ fun AviumGalleryApp(
                                         windowInsets = safeTopBarInsets,
                                         colors = TopAppBarDefaults.topAppBarColors(
                                             containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                                         ),
                                         navigationIcon = {
                                             ExpressiveIconButton(
                                                 onClick = { viewModel.clearSelection() },
-                                                size = topBarActionSize,
-                                                modifier = Modifier.padding(start = 4.dp),
+                                                size = 40.dp,
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                contentColor = MaterialTheme.colorScheme.onSurface,
+                                                modifier = Modifier.padding(start = 12.dp, end = 4.dp),
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.Close,
@@ -424,9 +430,9 @@ fun AviumGalleryApp(
                                             Text(
                                                 text = stringResource(R.string.selected_count, state.selectedIds.size),
                                                 style = if (metrics.isNarrowPhone) {
-                                                    MaterialTheme.typography.titleMedium
+                                                    MaterialTheme.typography.titleMediumEmphasized
                                                 } else {
-                                                    MaterialTheme.typography.titleLarge
+                                                    MaterialTheme.typography.titleLargeEmphasized
                                                 },
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
@@ -451,13 +457,16 @@ fun AviumGalleryApp(
                                     TopAppBar(
                                         windowInsets = safeTopBarInsets,
                                         colors = TopAppBarDefaults.topAppBarColors(
-                                            containerColor = MaterialTheme.colorScheme.surface,
+                                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                                         ),
                                         navigationIcon = {
                                             ExpressiveIconButton(
                                                 onClick = { viewModel.closeAlbum() },
-                                                size = topBarActionSize,
-                                                modifier = Modifier.padding(start = 4.dp),
+                                                size = 40.dp,
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                contentColor = MaterialTheme.colorScheme.onSurface,
+                                                modifier = Modifier.padding(start = 12.dp, end = 4.dp),
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
@@ -470,9 +479,9 @@ fun AviumGalleryApp(
                                                 Text(
                                                     text = titleAlbum?.title.orEmpty(),
                                                     style = if (metrics.isNarrowPhone) {
-                                                        MaterialTheme.typography.titleMedium
+                                                        MaterialTheme.typography.titleMediumEmphasized
                                                     } else {
-                                                        MaterialTheme.typography.titleLarge
+                                                        MaterialTheme.typography.titleLargeEmphasized
                                                     },
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis,
@@ -537,17 +546,20 @@ fun AviumGalleryApp(
                                     )
                                 }
                                 TopBarMode.PICKER -> {
-                                    Column(modifier = Modifier.background(MaterialTheme.colorScheme.surface)) {
+                                    Column(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
                                         TopAppBar(
                                             windowInsets = safeTopBarInsets,
                                             colors = TopAppBarDefaults.topAppBarColors(
-                                                containerColor = MaterialTheme.colorScheme.surface,
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                                scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                                             ),
                                             navigationIcon = {
                                                 ExpressiveIconButton(
                                                     onClick = onCloseActivity,
-                                                    size = topBarActionSize,
-                                                    modifier = Modifier.padding(start = 4.dp),
+                                                    size = 40.dp,
+                                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.padding(start = 12.dp, end = 4.dp),
                                                 ) {
                                                     Icon(
                                                         imageVector = Icons.Rounded.Close,
@@ -563,9 +575,9 @@ fun AviumGalleryApp(
                                                         stringResource(R.string.picker_single_hint)
                                                     },
                                                     style = if (metrics.isNarrowPhone) {
-                                                        MaterialTheme.typography.titleMedium
+                                                        MaterialTheme.typography.titleMediumEmphasized
                                                     } else {
-                                                        MaterialTheme.typography.titleLarge
+                                                        MaterialTheme.typography.titleLargeEmphasized
                                                     },
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis,
@@ -616,7 +628,8 @@ fun AviumGalleryApp(
                                     TopAppBar(
                                         windowInsets = safeTopBarInsets,
                                         colors = TopAppBarDefaults.topAppBarColors(
-                                            containerColor = MaterialTheme.colorScheme.surface,
+                                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                                         ),
                                         title = {
                                             AnimatedContent(
@@ -629,9 +642,9 @@ fun AviumGalleryApp(
                                                 Text(
                                                     text = text,
                                                     style = if (metrics.isCompactControls) {
-                                                        MaterialTheme.typography.titleLarge
+                                                        MaterialTheme.typography.titleLargeEmphasized
                                                     } else {
-                                                        MaterialTheme.typography.headlineMedium
+                                                        MaterialTheme.typography.headlineMediumEmphasized
                                                     },
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis,
@@ -1189,26 +1202,28 @@ fun AviumGalleryApp(
         AlertDialog(
             onDismissRequest = { showEmptyTrashDialog = false },
             modifier = Modifier.widthIn(max = 560.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(28.dp),
             title = { Text(stringResource(R.string.empty_trash_confirm_title)) },
             text = { Text(stringResource(R.string.empty_trash_confirm_message, trashItems.size)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         showEmptyTrashDialog = false
                         if (trashItems.isNotEmpty()) {
                             viewModel.requestDeleteForever(trashItems)
                         }
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
                 ) {
-                    Text(
-                        text = stringResource(R.string.action_delete_forever),
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(stringResource(R.string.action_delete_forever))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showEmptyTrashDialog = false }) {
+                OutlinedButton(onClick = { showEmptyTrashDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -1273,14 +1288,14 @@ private fun HiddenAlbumsSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 560.dp)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = 16.dp)
                 .navigationBarsPadding()
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -1289,21 +1304,24 @@ private fun HiddenAlbumsSheet(
                 text = stringResource(R.string.hidden_albums_title),
                 style = MaterialTheme.typography.headlineSmallEmphasized,
                 color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(horizontal = 4.dp),
             )
             Surface(
+                onClick = { onToggleHideFromPhotos(!hideFromPhotos) },
                 shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = MaterialTheme.colorScheme.surfaceBright,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 72.dp)
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.hidden_albums_hide_from_photos),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f),
                     )
@@ -1311,6 +1329,18 @@ private fun HiddenAlbumsSheet(
                     Switch(
                         checked = hideFromPhotos,
                         onCheckedChange = onToggleHideFromPhotos,
+                        thumbContent = {
+                            Icon(
+                                imageVector = if (hideFromPhotos) Icons.Rounded.Check else Icons.Rounded.Close,
+                                contentDescription = null,
+                                tint = if (hideFromPhotos) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.surfaceContainerHighest
+                                },
+                                modifier = Modifier.size(SwitchDefaults.IconSize),
+                            )
+                        },
                     )
                 }
             }
@@ -1326,12 +1356,13 @@ private fun HiddenAlbumsSheet(
                     hiddenAlbums.forEachIndexed { index, album ->
                         SegmentedListItem(
                             onClick = { onUnhideAlbum(album) },
+                            modifier = Modifier.heightIn(min = 72.dp),
                             shapes = ListItemDefaults.segmentedShapes(
                                 index = index,
                                 count = hiddenAlbums.size,
                             ),
                             colors = ListItemDefaults.segmentedColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                containerColor = MaterialTheme.colorScheme.surfaceBright,
                             ),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
                             leadingContent = {
@@ -1418,6 +1449,7 @@ private fun RenameMediaDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.widthIn(max = 560.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(28.dp),
         title = { Text(stringResource(R.string.rename_dialog_title)) },
         text = {
@@ -1435,7 +1467,7 @@ private fun RenameMediaDialog(
             )
         },
         confirmButton = {
-            TextButton(
+            Button(
                 enabled = text.trim().isNotEmpty() && text.trim() != initialBase,
                 onClick = { onConfirm(text.trim()) },
             ) {
@@ -1443,14 +1475,14 @@ private fun RenameMediaDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            OutlinedButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
         },
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun AlbumPickerSheet(
     isMove: Boolean,
@@ -1468,24 +1500,24 @@ private fun AlbumPickerSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 560.dp)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = 16.dp)
                 .navigationBarsPadding()
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column {
+            Column(modifier = Modifier.padding(horizontal = 4.dp)) {
                 Text(
                     text = stringResource(
                         if (isMove) R.string.action_move_to_album else R.string.action_copy_to_album,
                     ),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineSmallEmphasized,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
@@ -1503,7 +1535,7 @@ private fun AlbumPickerSheet(
             if (showNewAlbumInput) {
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    color = MaterialTheme.colorScheme.surfaceBright,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(
@@ -1519,13 +1551,12 @@ private fun AlbumPickerSheet(
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                         ) {
-                            TextButton(onClick = { showNewAlbumInput = false }) {
+                            OutlinedButton(onClick = { showNewAlbumInput = false }) {
                                 Text(stringResource(R.string.cancel))
                             }
-                            Spacer(modifier = Modifier.width(6.dp))
-                            TextButton(
+                            Button(
                                 enabled = newAlbumName.trim().isNotEmpty(),
                                 onClick = {
                                     onSelectAlbum(newAlbumName.trim(), null)
@@ -1572,12 +1603,13 @@ private fun AlbumPickerSheet(
                                 val relPath = album.coverItem.relativePath.takeIf { it.isNotBlank() }
                                 onSelectAlbum(album.name, relPath)
                             },
+                            modifier = Modifier.heightIn(min = 72.dp),
                             shapes = ListItemDefaults.segmentedShapes(
                                 index = index,
                                 count = albums.size,
                             ),
                             colors = ListItemDefaults.segmentedColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                containerColor = MaterialTheme.colorScheme.surfaceBright,
                             ),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
                             leadingContent = {
@@ -1686,6 +1718,7 @@ private data class SearchQuickCategory(
     val count: Int,
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SearchQuickAccessList(
     albums: List<Album>,
@@ -1744,12 +1777,12 @@ private fun SearchQuickAccessList(
         item(key = "search_smart_header") {
             Text(
                 text = stringResource(R.string.album_smart_section),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelLargeEmphasized,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
-                    .padding(start = 6.dp, bottom = 10.dp),
+                    .padding(start = 8.dp, top = 12.dp, bottom = 8.dp),
             )
         }
         item(key = "search_smart_group") {
@@ -1767,7 +1800,7 @@ private fun SearchQuickAccessList(
                             count = categories.size,
                         ),
                         colors = ListItemDefaults.segmentedColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            containerColor = MaterialTheme.colorScheme.surfaceBright,
                         ),
                         contentPadding = PaddingValues(
                             horizontal = if (metrics.isNarrowPhone) 12.dp else 16.dp,
@@ -1824,12 +1857,12 @@ private fun SearchQuickAccessList(
             item(key = "search_albums_header") {
                 Text(
                     text = stringResource(R.string.album_all_folders),
-                    style = MaterialTheme.typography.titleMediumEmphasized,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelLargeEmphasized,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .fillMaxWidth()
                         .widthIn(max = 720.dp)
-                        .padding(start = 6.dp, top = 20.dp, bottom = 10.dp),
+                        .padding(start = 8.dp, top = 20.dp, bottom = 8.dp),
                 )
             }
             item(key = "search_albums_group") {
@@ -1847,7 +1880,7 @@ private fun SearchQuickAccessList(
                                 count = topAlbums.size,
                             ),
                             colors = ListItemDefaults.segmentedColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                containerColor = MaterialTheme.colorScheme.surfaceBright,
                             ),
                             contentPadding = PaddingValues(
                                 horizontal = if (metrics.isNarrowPhone) 12.dp else 16.dp,
@@ -1930,7 +1963,7 @@ private fun SearchTopBar(
     }
 
     Surface(
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
             .fillMaxWidth()
             .windowInsetsPadding(safeTopInsets)
@@ -1945,7 +1978,7 @@ private fun SearchTopBar(
         ) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = MaterialTheme.colorScheme.surfaceBright,
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
@@ -1959,7 +1992,9 @@ private fun SearchTopBar(
                 ) {
                     ExpressiveIconButton(
                         onClick = onBack,
-                        size = iconSize,
+                        size = 40.dp,
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
@@ -2031,7 +2066,7 @@ private fun PermissionGateScreen(
     val safeSystemInsets = WindowInsets.statusBars
         .union(WindowInsets.displayCutout)
     Surface(
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier.fillMaxSize(),
     ) {
         Box(

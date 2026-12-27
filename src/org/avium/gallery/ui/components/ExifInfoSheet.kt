@@ -263,7 +263,7 @@ fun ExifInfoSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Box(
             modifier = Modifier.fillMaxWidth(),
@@ -406,7 +406,7 @@ fun ExifInfoSheet(
                             count = metadataRows.size,
                         ),
                         colors = ListItemDefaults.segmentedColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                            containerColor = MaterialTheme.colorScheme.surfaceBright,
                         ),
                         contentPadding = PaddingValues(
                             horizontal = if (metrics.isNarrowPhone) 12.dp else 16.dp,

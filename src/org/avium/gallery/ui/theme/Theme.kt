@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package org.avium.gallery.ui.theme
 
 import android.os.Build
@@ -39,6 +41,14 @@ private val FallbackLightColorScheme = lightColorScheme(
     onSurface = Color(0xFF171C1F),
     surfaceVariant = Color(0xFFDCE3E9),
     onSurfaceVariant = Color(0xFF40484D),
+    surfaceBright = Color(0xFFF6FAFD),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF0F4F8),
+    surfaceContainer = Color(0xFFEAEFF3),
+    surfaceContainerHigh = Color(0xFFE4E9ED),
+    surfaceContainerHighest = Color(0xFFDFE3E7),
+    outline = Color(0xFF70787D),
+    outlineVariant = Color(0xFFC0C7CD),
 )
 
 private val FallbackDarkColorScheme = darkColorScheme(
@@ -60,6 +70,14 @@ private val FallbackDarkColorScheme = darkColorScheme(
     onSurface = Color(0xFFDFE3E7),
     surfaceVariant = Color(0xFF40484D),
     onSurfaceVariant = Color(0xFFC0C7CD),
+    surfaceBright = Color(0xFF353A3D),
+    surfaceContainerLowest = Color(0xFF0A0F12),
+    surfaceContainerLow = Color(0xFF171C1F),
+    surfaceContainer = Color(0xFF1B2023),
+    surfaceContainerHigh = Color(0xFF262B2E),
+    surfaceContainerHighest = Color(0xFF303539),
+    outline = Color(0xFF8A9297),
+    outlineVariant = Color(0xFF40484D),
 )
 
 val AviumGalleryShapes = Shapes(
@@ -138,6 +156,18 @@ val AviumGalleryTypography = Typography(
         lineHeight = 14.sp,
         letterSpacing = 0.3.sp,
     ),
+    headlineLargeEmphasized = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 32.sp,
+        lineHeight = 40.sp,
+        letterSpacing = (-0.35).sp,
+    ),
+    headlineMediumEmphasized = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 26.sp,
+        lineHeight = 32.sp,
+        letterSpacing = (-0.25).sp,
+    ),
     headlineSmallEmphasized = TextStyle(
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
@@ -152,6 +182,12 @@ val AviumGalleryTypography = Typography(
         fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
         lineHeight = 22.sp,
+        letterSpacing = 0.1.sp,
+    ),
+    labelLargeEmphasized = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
         letterSpacing = 0.1.sp,
     ),
 )
