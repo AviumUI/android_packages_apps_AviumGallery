@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea954fef_ee1cff5a",
+        "filename": "src/org/avium/gallery/GalleryActivity.kt",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:30:59Z",
+      "side": 1,
+      "message": "在校验 dataUri !\u003d null \u0026\u0026 !isDirectoryView 之前无条件调用 setShowWhenLocked(isSecureReview)，导致收到缺失 dataUri 或目录类型 MIME 的 ACTION_PROVIDER_REVIEW_SECURE Intent 时会落入第 154-158 行的 NORMAL 模式并在锁屏之上直接展示用户全部图库。建议仅在 isSecureReview \u0026\u0026 dataUri !\u003d null \u0026\u0026 !isDirectoryView 时开启 setShowWhenLocked(true)，否则强制 setShowWhenLocked(false) 并 finish()。",
+      "revId": "d31dd3858fa0d3ef4555049f0d3d817bcd1829d2",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea73d5ea_bd529f20",
+        "filename": "src/org/avium/gallery/ui/AviumGalleryApp.kt",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:30:59Z",
+      "side": 1,
+      "message": "当 state.viewerSession 处于锁屏安全模式（isSecureMode \u003d true）或 VIEW_SINGLE 外部查看模式时，Layer 1 仍会进入 else 分支渲染主图库网格；由于 MediaViewerScreen 支持下拉关闭并将黑色背景透明度淡出至 0.18f，锁屏下拉会直接透出底层主图库内容。建议在 state.mode \u003d\u003d GalleryMode.VIEW_SINGLE 或 state.viewerSession?.isSecureMode \u003d\u003d true 时，Layer 1 始终仅渲染纯黑背景，禁止组合主图库界面。",
+      "revId": "d31dd3858fa0d3ef4555049f0d3d817bcd1829d2",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc75782_68851057",
+        "filename": "src/org/avium/gallery/ui/GalleryViewModel.kt",
+        "patchSetId": 8
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:30:59Z",
+      "side": 1,
+      "message": "openExternalViewUri(secureSingleOnly \u003d true) 更新状态时未立即清空旧的 viewerSession，也未清空已加载的 allMedia/dateGroups/albums 等数据；当 singleTop 的 GalleryActivity 锁屏前已打开普通图库并经 onNewIntent 收到 REVIEW_SECURE 时，加载过渡期间会先暴露锁屏前查看的旧照片，且底层列表数据仍保留在内存中。请在进入 secureSingleOnly 时立即置空 viewerSession 及所有图库列表状态（或将 REVIEW_SECURE 拆分到独立的 excludeFromRecents/taskAffinity Activity）。",
+      "revId": "d31dd3858fa0d3ef4555049f0d3d817bcd1829d2",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
