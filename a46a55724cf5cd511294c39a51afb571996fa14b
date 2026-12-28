@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ffb5e2_f8309d6e",
+        "filename": "res/drawable/ic_launcher_monochrome.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-28T17:00:55Z",
+      "side": 1,
+      "message": "[Avium 17.2 Audit] 此处 pathData 在 android:fillType\u003d\"evenOdd\" 下直接拼接了外框和两座互相重叠的山峰子路径（左峰覆盖 x∈[40.8,53.1], y∈[55.3,65.4]，右峰覆盖 x∈[49.4,68.8], y∈[48.9,65.5]，重叠面积约 13.4 dp²）。Skia/VectorDrawable 按 evenOdd 渲染时，外框(1) + 左峰(1) + 右峰(1) \u003d 3（奇数）会把重叠三角区反向填充为实心白色，导致 Material You 主题单色图标在两峰交汇镂空处出现明显实心伪影（且两峰绕向一致，即使改 nonZero 重叠区绕数仍为 -1 非零）。建议仿照此前版本或 #501171 的做法，将两座山峰合并为单一连续山脉轮廓子路径（union outline）后再与外框组合。",
+      "revId": "a46a55724cf5cd511294c39a51afb571996fa14b",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
