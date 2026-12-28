@@ -847,12 +847,9 @@ class MediaRepository(private val context: Context) {
 
                 val input = resolver.openInputStream(item.contentUri)
                     ?: throw IllegalStateException("Unable to open source stream")
-                val output = resolver.openOutputStream(uri)
-                    ?: run {
-                        input.close()
-                        throw IllegalStateException("Unable to open destination stream")
-                    }
                 input.use { src ->
+                    val output = resolver.openOutputStream(uri)
+                        ?: throw IllegalStateException("Unable to open destination stream")
                     output.use { dst ->
                         while (true) {
                             val read = src.read(buffer)
